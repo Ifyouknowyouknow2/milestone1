@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Employee Details</h1>
+    <form id="myform">
+    <table cellspacing ="10">
+        <tr>
+            <td>Employee ID</td>
+        <td><input type="number" name="EmployeeID" id="EmployeeID"></td>
+        </tr>
+      <tr>
+        <td>Name</td>
+        <td><input type="text" name="Name" id="Name"></td>
+      </tr>
+      <tr>
+        <td>Email</td>
+        <td><input type="email" name="Email" id="Email"></td>
+      </tr>
+      <tr>
+        <td>Qualification</td>
+        <td><input type="text" name="Qualification" id="Qualification"></td>
+      </tr>
+      <tr>
+        <td colspan="2">
+          <input type="submit" value="Submit">
+        </td>
+      </tr>
+    </table>
+    </form>
+<br>
+
+<h2>Employee Records</h2>
+
+<table border="1" cellpadding="10" id="result">
+
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Qualification</th>
+    </tr>
+
+</table>
+
+
+<script>
+let employees = [];
+
+function push() {
+    let name = document.getElementById("Name").value;
+    let email = document.getElementById("Email").value;
+    let qualification = document.getElementById("Qualification").value;
+    let employeeID = document.getElementById("EmployeeID").value;
+
+    let employee = {
+        id: employeeID,
+        name: name,
+        email: email,
+        qualification: qualification
+    };
+
+    employees.push(employee);
+
+    display();
+
+    document.getElementById("myform").reset();
+}
+
+function display() {
+    let table = document.getElementById("result");
+
+    // Keep only the heading row
+    table.innerHTML = `
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Qualification</th>
+        </tr>
+    `;
+
+    for (let i = 0; i < employees.length; i++) {
+        let row = table.insertRow();
+
+        row.insertCell(0).innerHTML = employees[i].name;
+        row.insertCell(1).innerHTML = employees[i].email;
+        row.insertCell(2).innerHTML = employees[i].qualification;
+    }
+}
+
+document.getElementById("myform").addEventListener("submit", function(e) {
+    e.preventDefault();
+    push();
+});
+</script>
+
+</body>
+</html>

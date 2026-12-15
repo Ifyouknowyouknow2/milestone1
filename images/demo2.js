@@ -5,7 +5,8 @@ response
 .then((data)=>{
     data.forEach((element) => {
         console.log(element.title);
-    });
+    });  
+    
 })
 .catch((error)=>{
     console.error("Error:", error);
